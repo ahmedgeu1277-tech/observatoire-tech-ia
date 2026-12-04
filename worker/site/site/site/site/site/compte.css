@@ -1,0 +1,390 @@
+/* =========================================================
+   ZYVERIQ — COMPTE
+   Design Apple minimaliste, responsive, sans dépendance.
+   ========================================================= */
+
+:root {
+  color-scheme: light dark;
+  --zy-bg: #f5f5f7;
+  --zy-surface: rgba(255, 255, 255, 0.8);
+  --zy-surface-solid: #ffffff;
+  --zy-text: #1d1d1f;
+  --zy-muted: #6e6e73;
+  --zy-border: rgba(0, 0, 0, 0.08);
+  --zy-accent: #0071e3;
+  --zy-accent-hover: #0077ed;
+  --zy-danger: #d93025;
+  --zy-success: #16834a;
+  --zy-shadow: 0 8px 30px rgba(0, 0, 0, 0.055);
+  --zy-radius: 22px;
+  --zy-radius-small: 13px;
+  --zy-max-width: 900px;
+
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display",
+    "Segoe UI", sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --zy-bg: #101114;
+    --zy-surface: rgba(30, 31, 35, 0.84);
+    --zy-surface-solid: #1c1d21;
+    --zy-text: #f5f5f7;
+    --zy-muted: #a1a1a6;
+    --zy-border: rgba(255, 255, 255, 0.1);
+    --zy-accent: #2997ff;
+    --zy-accent-hover: #55aaff;
+    --zy-danger: #ff6961;
+    --zy-success: #30c77a;
+    --zy-shadow: 0 10px 32px rgba(0, 0, 0, 0.22);
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+  background:
+    radial-gradient(
+      ellipse at 50% 0%,
+      rgba(0, 113, 227, 0.08),
+      transparent 42%
+    ),
+    var(--zy-bg);
+  color: var(--zy-text);
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button,
+a,
+input,
+select,
+textarea {
+  -webkit-tap-highlight-color: transparent;
+}
+
+a {
+  color: var(--zy-accent);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled,
+input:disabled,
+select:disabled,
+textarea:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--zy-accent) 65%, transparent);
+  outline-offset: 3px;
+}
+
+/* Conteneur de page */
+
+main,
+.container,
+.page-container,
+.account-container,
+.profile-container {
+  width: min(calc(100% - 36px), var(--zy-max-width));
+  margin-inline: auto;
+  padding-block: 38px 64px;
+}
+
+.page-header,
+.account-header,
+.profile-header {
+  margin-bottom: 28px;
+  text-align: center;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  color: var(--zy-text);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.15;
+}
+
+h1 {
+  margin: 0 0 12px;
+  font-size: clamp(2rem, 5vw, 3rem);
+}
+
+h2 {
+  margin: 0 0 16px;
+  font-size: clamp(1.4rem, 3vw, 1.9rem);
+}
+
+h3 {
+  margin: 0 0 10px;
+  font-size: 1.15rem;
+}
+
+p {
+  color: var(--zy-muted);
+}
+
+.subtitle,
+.description,
+.muted,
+.help-text {
+  color: var(--zy-muted);
+}
+
+/* Cartes de compte et de profil */
+
+.card,
+.account-card,
+.profile-card,
+.form-card,
+.login-card,
+.register-card,
+.settings-card,
+.panel {
+  width: 100%;
+  min-width: 0;
+  padding: clamp(20px, 4vw, 30px);
+  border: 1px solid var(--zy-border);
+  border-radius: var(--zy-radius);
+  background: var(--zy-surface);
+  box-shadow: var(--zy-shadow);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.account-card,
+.login-card,
+.register-card {
+  max-width: 520px;
+  margin-inline: auto;
+}
+
+.profile-card {
+  max-width: 760px;
+  margin-inline: auto;
+}
+
+/* Formulaires */
+
+form {
+  display: grid;
+  gap: 16px;
+}
+
+.form-group,
+.field,
+.input-group {
+  display: grid;
+  gap: 6px;
+}
+
+label {
+  color: var(--zy-text);
+  font-size: 0.92rem;
+  font-weight: 650;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 14px;
+  border: 1px solid var(--zy-border);
+  border-radius: var(--zy-radius-small);
+  background: var(--zy-surface-solid);
+  color: var(--zy-text);
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--zy-accent);
+  outline: none;
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--zy-accent) 15%, transparent);
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--zy-muted);
+  opacity: 0.8;
+}
+
+input[type="checkbox"],
+input[type="radio"] {
+  width: 18px;
+  min-height: 18px;
+  accent-color: var(--zy-accent);
+}
+
+.checkbox-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.checkbox-row label {
+  font-weight: 450;
+}
+
+/* Boutons */
+
+.btn,
+button,
+.button,
+a.button,
+input[type="submit"] {
+  display: inline-flex;
+  min-height: 46px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 20px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: var(--zy-accent);
+  color: #fff;
+  font-weight: 650;
+  line-height: 1.2;
+  text-align: center;
+  transition:
+    background 160ms ease,
+    transform 160ms ease,
+    box-shadow 160ms ease;
+}
+
+.btn:hover,
+button:hover,
+.button:hover,
+a.button:hover,
+input[type="submit"]:hover {
+  background: var(--zy-accent-hover);
+  color: #fff;
+  text-decoration: none;
+  transform: translateY(-1px);
+}
+
+.btn-secondary,
+.button-secondary,
+button.secondary,
+.btn-outline {
+  border-color: var(--zy-border);
+  background: var(--zy-surface-solid);
+  color: var(--zy-text);
+}
+
+.btn-secondary:hover,
+.button-secondary:hover,
+button.secondary:hover,
+.btn-outline:hover {
+  background: var(--zy-bg);
+  color: var(--zy-text);
+}
+
+.btn-danger,
+button.danger {
+  background: var(--zy-danger);
+}
+
+/* Grille authentification et profil */
+
+.auth-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 22px;
+}
+
+.auth-card {
+  padding: 20px;
+  border: 1px solid var(--zy-border);
+  border-radius: 18px;
+  background: var(--zy-surface-solid);
+}
+
+.profile-value {
+  margin: 0 0 14px;
+  color: var(--zy-text);
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.profile-clubs {
+  display: grid;
+  gap: 8px;
+  padding-left: 20px;
+  color: var(--zy-text);
+}
+
+.alpha-badge {
+  display: inline-block;
+  padding: 6px 12px;
+  border: 1px solid var(--zy-border);
+  border-radius: 999px;
+  background: var(--zy-surface-solid);
+  color: var(--zy-muted);
+  font-size: 0.82rem;
+  font-weight: 650;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* Responsive mobile */
+
+@media (max-width: 640px) {
+  main,
+  .container,
+  .page-container,
+  .account-container,
+  .profile-container {
+    width: min(calc(100% - 24px), var(--zy-max-width));
+    padding-block: 24px 44px;
+  }
+
+  .card,
+  .account-card,
+  .profile-card,
+  .panel {
+    padding: 18px;
+    border-radius: 18px;
+  }
+}

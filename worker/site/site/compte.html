@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Crée ton compte Zyveriq ou connecte-toi pour rejoindre la communauté.">
+  <meta name="robots" content="noai, noimageai">
+  <meta name="tdm-reservation" content="1">
+  <meta name="theme-color" content="#101827">
+  <title>Mon compte — Zyveriq</title>
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./compte.css">
+  <script src="./compte.js" defer></script>
+</head>
+<body>
+  <header class="page-header">
+    <a class="brand" href="./index.html">Zyveriq</a>
+    <nav aria-label="Navigation principale">
+      <a href="./index.html">Accueil</a>
+      <a href="./clubs.html">Clubs</a>
+      <a href="./compte.html" aria-current="page">Mon compte</a>
+    </nav>
+  </header>
+
+  <main class="page-container">
+    <p class="alpha-badge">Version Alpha — En développement</p>
+
+    <section class="page-intro">
+      <h1>Mon compte</h1>
+      <p>Connecte-toi ou crée un compte pour rejoindre la communauté Zyveriq.</p>
+    </section>
+
+    <p id="account-status" class="status" role="status" aria-live="polite"></p>
+
+    <section id="auth-section" class="panel">
+      <div class="auth-grid">
+        <form id="register-form" class="auth-card">
+          <h2>Créer un compte</h2>
+
+          <label for="register-pseudonym">Pseudonyme</label>
+          <input
+            id="register-pseudonym"
+            name="pseudonym"
+            type="text"
+            minlength="3"
+            maxlength="24"
+            autocomplete="nickname"
+            required
+          >
+
+          <label for="register-email">Adresse e-mail</label>
+          <input
+            id="register-email"
+            name="email"
+            type="email"
+            autocomplete="email"
+            required
+          >
+
+          <label for="register-password">Mot de passe (12 caractères min., majuscule, minuscule et chiffre)</label>
+          <input
+            id="register-password"
+            name="password"
+            type="password"
+            minlength="12"
+            autocomplete="new-password"
+            required
+          >
+
+          <button type="submit">Créer mon compte</button>
+        </form>
+
+        <form id="login-form" class="auth-card">
+          <h2>Connexion</h2>
+
+          <label for="login-email">Adresse e-mail</label>
+          <input
+            id="login-email"
+            name="email"
+            type="email"
+            autocomplete="email"
+            required
+          >
+
+          <label for="login-password">Mot de passe</label>
+          <input
+            id="login-password"
+            name="password"
+            type="password"
+            autocomplete="current-password"
+            required
+          >
+
+          <button type="submit">Me connecter</button>
+        </form>
+      </div>
+    </section>
+
+    <section id="profile-section" class="panel" hidden>
+      <div class="section-heading">
+        <h2>Mon profil</h2>
+        <button id="logout-button" type="button" class="secondary">Déconnexion</button>
+      </div>
+
+      <div class="profile-card">
+        <h3>Informations personnelles</h3>
+
+        <p class="muted">Pseudonyme</p>
+        <p id="profile-pseudonym" class="profile-value">—</p>
+
+        <p class="muted">Points</p>
+        <p id="profile-points" class="profile-value">0</p>
+
+        <p class="muted">Division</p>
+        <p id="profile-division" class="profile-value">Bronze</p>
+
+        <h3>Mes clubs</h3>
+        <ul id="profile-clubs" class="profile-clubs"></ul>
+      </div>
+
+      <section class="club-management" aria-labelledby="club-management-title">
+        <h3 id="club-management-title">Gérer mes clubs</h3>
+
+        <form id="create-club-form" class="auth-card">
+          <h4>Créer un club</h4>
+
+          <label for="club-name">Nom du club</label>
+          <input
+            id="club-name"
+            name="name"
+            type="text"
+            minlength="3"
+            maxlength="50"
+            required
+          >
+
+          <label for="club-theme">Thème</label>
+          <select id="club-theme" name="theme" required>
+            <option value="ia">Intelligence Artificielle</option>
+            <option value="technologie">Technologie</option>
+            <option value="gaming">Gaming</option>
+            <option value="cyberdefense">Cyberdéfense</option>
+            <option value="science">Science</option>
+            <option value="creation">Création</option>
+          </select>
+
+          <label for="club-description">Description</label>
+          <textarea
+            id="club-description"
+            name="description"
+            maxlength="500"
+            rows="3"
+          ></textarea>
+
+          <button type="submit">Créer le club</button>
+        </form>
+
+        <form id="join-club-form" class="auth-card">
+          <h4>Rejoindre un club</h4>
+
+          <label for="join-club-id">Identifiant du club</label>
+          <input
+            id="join-club-id"
+            name="club_id"
+            type="text"
+            required
+          >
+
+          <button type="submit">Rejoindre</button>
+        </form>
+      </section>
+    </section>
+
+    <p class="muted">
+      Les fonctions communautaires sont en cours de développement.
+    </p>
+  </main>
+
+  <footer class="page-footer">
+    <p>Zyveriq — Version Alpha</p>
+  </footer>
+</body>
+</html>

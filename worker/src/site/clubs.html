@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Découvre les clubs, les défis et le classement Zyveriq.">
+  <meta name="robots" content="noai, noimageai">
+  <meta name="tdm-reservation" content="1">
+  <meta name="theme-color" content="#101827">
+  <title>Clubs — Zyveriq</title>
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./clubs.css">
+  <script src="./clubs.js" defer></script>
+</head>
+<body>
+  <header class="page-header">
+    <a class="brand" href="./index.html">Zyveriq</a>
+    <nav aria-label="Navigation principale">
+      <a href="./index.html">Accueil</a>
+      <a href="./clubs.html" aria-current="page">Clubs</a>
+      <a href="./compte.html">Mon compte</a>
+    </nav>
+  </header>
+
+  <main class="page-container">
+    <p class="alpha-badge">Version Alpha — En développement</p>
+
+    <section class="page-intro">
+      <h1>Clubs & défis</h1>
+      <p>Découvre les clubs, participe aux défis et progresse dans les divisions.</p>
+    </section>
+
+    <section aria-labelledby="division-title" class="panel">
+      <h2 id="division-title">Les divisions</h2>
+      <div class="division-list">
+        <span class="badge division-bronze">Bronze</span>
+        <span class="badge division-argent">Argent</span>
+        <span class="badge division-or">Or</span>
+        <span class="badge division-diamant">Diamant</span>
+        <span class="badge division-maitre">Maître</span>
+      </div>
+      <p class="muted">Ta division dépend de tes points et des règles de progression actives.</p>
+    </section>
+
+    <section aria-labelledby="clubs-title" class="panel">
+      <div class="section-heading">
+        <div>
+          <h2 id="clubs-title">Clubs publics</h2>
+          <p class="muted">Consulte les clubs sans créer de compte.</p>
+        </div>
+        <button id="refresh-clubs" type="button">Actualiser</button>
+      </div>
+
+      <p id="clubs-status" class="status" role="status" aria-live="polite">Chargement des clubs…</p>
+      <div id="clubs-list" class="clubs-grid"></div>
+
+      <div class="club-actions">
+        <a class="button" href="./compte.html">Se connecter pour créer ou rejoindre un club</a>
+      </div>
+    </section>
+
+    <section aria-labelledby="challenges-title" class="panel">
+      <h2 id="challenges-title">Défis disponibles</h2>
+      <p class="muted">Les défis sont affichés lorsqu'ils sont fournis par l'API.</p>
+      <p id="challenges-status" class="status" role="status">Chargement des défis…</p>
+      <div id="challenges-list" class="challenge-grid"></div>
+    </section>
+
+    <section aria-labelledby="leaderboard-title" class="panel">
+      <h2 id="leaderboard-title">Classement général</h2>
+      <p id="leaderboard-status" class="status" role="status" aria-live="polite">Chargement du classement…</p>
+      <ol id="leaderboard-list" class="leaderboard"></ol>
+    </section>
+  </main>
+
+  <footer class="page-footer">
+    <p>Zyveriq — Version Alpha</p>
+  </footer>
+</body>
+</html>
